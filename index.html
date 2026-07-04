@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F3 Media Academy | Creative Internship Space</title>
+  <meta name="description" content="F3 Media Academy — a premium creative internship space for models, photographers, videographers, editors, actors, content creators, writers, and assistants." />
+  <style>
+    :root{
+      --black:#050505;
+      --charcoal:#0b0b0b;
+      --panel:#101010;
+      --gold:#c8912b;
+      --gold2:#f0c46a;
+      --muted:#b8ad9a;
+      --line:rgba(240,196,106,.24);
+      --text:#f6efe1;
+      --soft:#1a1510;
+      --green:#15190f;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--black);
+      color:var(--text);
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:20;
+      background:radial-gradient(circle at 20% 0%,rgba(240,196,106,.13),transparent 28%),radial-gradient(circle at 90% 18%,rgba(200,145,43,.12),transparent 32%),linear-gradient(135deg,rgba(255,255,255,.035),transparent 25%,rgba(0,0,0,.08));
+      mix-blend-mode:screen;
+    }
+    body:after{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:21;opacity:.075;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23noise)' opacity='.58'/%3E%3C/svg%3E");
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1180px,92vw);margin:0 auto}
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:50;
+      backdrop-filter:blur(18px);background:rgba(5,5,5,.64);border-bottom:1px solid rgba(240,196,106,.14);
+    }
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+    .brand img{height:54px;width:auto;filter:drop-shadow(0 0 18px rgba(240,196,106,.2))}
+    .brand span{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.28em;display:block;margin-top:2px}
+    .nav-links{display:flex;gap:22px;color:#d9c7a7;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);padding:13px 20px;border-radius:999px;background:linear-gradient(135deg,rgba(240,196,106,.18),rgba(240,196,106,.04));color:var(--text);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 40px rgba(200,145,43,.08);transition:.35s ease}
+    .btn:hover{transform:translateY(-3px);border-color:rgba(240,196,106,.6);box-shadow:0 20px 70px rgba(200,145,43,.18)}
+    .hero{min-height:100vh;padding:120px 0 80px;display:grid;place-items:center;position:relative;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;z-index:-2;background:url('assets/visual-collage.jpg') center/cover no-repeat;filter:saturate(.92) contrast(1.08) brightness(.48);transform:scale(1.02)}
+    .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,5,.95) 0%,rgba(5,5,5,.78) 38%,rgba(5,5,5,.33) 70%,rgba(5,5,5,.86) 100%),linear-gradient(0deg,rgba(5,5,5,1) 0%,transparent 35%,rgba(5,5,5,.55) 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:end;gap:48px}
+    .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold2);font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:800;margin-bottom:22px}
+    .eyebrow:before{content:"";width:44px;height:1px;background:var(--gold2)}
+    .title{font-size:clamp(64px,10vw,138px);line-height:.84;letter-spacing:-.075em;text-transform:uppercase;font-weight:950;max-width:900px}
+    .title .gold{display:block;background:linear-gradient(90deg,var(--gold2),var(--gold),#8c5d17);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 45px rgba(240,196,106,.08)}
+    .hero-copy{margin-top:28px;max-width:640px;color:#e6dcc8;font-size:clamp(17px,2vw,22px)}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .hero-card{border:1px solid var(--line);background:rgba(8,8,8,.62);backdrop-filter:blur(18px);padding:28px;border-radius:30px;box-shadow:0 40px 110px rgba(0,0,0,.45)}
+    .hero-card h3{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:16px}
+    .hero-card p{color:#d4c6ad;font-size:15px;margin-bottom:18px}
+    .mini-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .pill{border:1px solid rgba(240,196,106,.16);background:rgba(240,196,106,.05);padding:12px 14px;border-radius:999px;color:#e7d8bd;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+    section{padding:108px 0;position:relative}
+    .section-head{display:grid;grid-template-columns:.82fr 1.18fr;gap:46px;align-items:end;margin-bottom:42px}
+    .kicker{color:var(--gold2);font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:800;margin-bottom:14px}
+    h2{font-size:clamp(36px,6vw,76px);line-height:.94;letter-spacing:-.055em;text-transform:uppercase}
+    .lead{font-size:18px;color:#d6c7ae;max-width:760px}
+    .panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(18,18,18,.92),rgba(7,7,7,.94));border-radius:34px;box-shadow:0 30px 95px rgba(0,0,0,.32);overflow:hidden}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+    .about-card{padding:28px;min-height:250px;position:relative;overflow:hidden}
+    .about-card:before{content:"";position:absolute;inset:auto 22px 22px auto;width:110px;height:110px;border:1px solid rgba(240,196,106,.16);border-radius:50%;opacity:.6}
+    .num{font-size:12px;color:var(--gold2);letter-spacing:.25em;margin-bottom:42px;text-transform:uppercase}
+    .about-card h3,.dept h3,.offer h3{font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:14px}
+    .about-card p,.dept p,.offer p{color:#c8baa3;font-size:15px}
+    .image-strip{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:14px;margin-top:16px}
+    .image-tile{position:relative;overflow:hidden;border-radius:26px;border:1px solid rgba(240,196,106,.16);min-height:300px;background:#111}
+    .image-tile img{width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.05) brightness(.82);transition:1s ease}
+    .image-tile:hover img{transform:scale(1.06)}
+    .image-tile span{position:absolute;left:18px;bottom:18px;background:rgba(0,0,0,.55);border:1px solid rgba(240,196,106,.24);border-radius:999px;padding:9px 13px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);backdrop-filter:blur(12px)}
+    .depts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .dept{min-height:280px;padding:26px;border:1px solid rgba(240,196,106,.16);background:radial-gradient(circle at top right,rgba(240,196,106,.12),transparent 36%),rgba(255,255,255,.025);border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;transition:.35s ease}
+    .dept:hover{transform:translateY(-8px);border-color:rgba(240,196,106,.44);background:radial-gradient(circle at top right,rgba(240,196,106,.2),transparent 38%),rgba(255,255,255,.04)}
+    .icon{font-size:32px;margin-bottom:26px;color:var(--gold2)}
+    .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-top:18px}
+    .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .month{padding:34px;border-radius:34px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(240,196,106,.1),rgba(255,255,255,.025));position:relative;overflow:hidden}
+    .month strong{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+    .month h3{font-size:32px;line-height:1;margin:18px 0 14px;text-transform:uppercase;letter-spacing:-.04em}
+    .month ul{list-style:none;color:#cdbfa8;font-size:15px;display:grid;gap:9px;margin-top:20px}
+    .month li:before{content:"•";color:var(--gold2);margin-right:10px}
+    .opportunity-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:stretch}
+    .opportunity-photo{min-height:640px;border-radius:36px;overflow:hidden;border:1px solid var(--line);position:relative}
+    .opportunity-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.78) contrast(1.05)}
+    .opportunity-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 45%,rgba(0,0,0,.18))}
+    .opportunity-photo .caption{position:absolute;left:28px;right:28px;bottom:28px;z-index:2}
+    .caption h3{font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:-.04em;margin-bottom:10px}
+    .offers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .offer{padding:25px;border-radius:28px;border:1px solid rgba(240,196,106,.16);background:rgba(255,255,255,.025)}
+    .offer b{display:block;color:var(--gold2);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+    .portfolio{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .shot{min-height:230px;border-radius:24px;overflow:hidden;border:1px solid rgba(240,196,106,.15);position:relative;background:#111}
+    .shot:nth-child(1){grid-column:span 5;min-height:360px}.shot:nth-child(2){grid-column:span 3;min-height:360px}.shot:nth-child(3){grid-column:span 4;min-height:360px}.shot:nth-child(4){grid-column:span 4}.shot:nth-child(5){grid-column:span 4}.shot:nth-child(6){grid-column:span 4}.shot:nth-child(n+7){grid-column:span 3}
+    .shot img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.08) brightness(.86);transition:.8s ease}
+    .shot:hover img{transform:scale(1.065);filter:brightness(1)}
+    .shot label{position:absolute;left:14px;bottom:14px;padding:8px 10px;border-radius:999px;background:rgba(0,0,0,.58);border:1px solid rgba(240,196,106,.18);color:#f1d291;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .when-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .when{padding:28px;border-radius:28px;border:1px solid rgba(240,196,106,.16);background:linear-gradient(150deg,rgba(84,91,51,.16),rgba(0,0,0,.14))}
+    .when h3{font-size:20px;text-transform:uppercase;line-height:1.08;margin-bottom:12px;color:#f5e2b9}
+    .when p{color:#c8baa3;font-size:15px}
+    .cta{padding:56px;border-radius:42px;border:1px solid rgba(240,196,106,.32);background:radial-gradient(circle at 20% 0%,rgba(240,196,106,.22),transparent 34%),linear-gradient(135deg,#111,#050505);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;overflow:hidden;position:relative}
+    .cta:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border:1px solid rgba(240,196,106,.18);border-radius:50%}
+    .cta h2{font-size:clamp(42px,7vw,88px)}
+    .cta p{color:#d6c7ae;font-size:17px;margin:18px 0 26px;max-width:620px}
+    .contact-box{display:grid;gap:12px;position:relative;z-index:2}
+    .contact-item{padding:18px 20px;border-radius:22px;border:1px solid rgba(240,196,106,.18);background:rgba(0,0,0,.34)}
+    .contact-item small{display:block;color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;font-size:10px;margin-bottom:4px}.contact-item strong{font-size:20px;letter-spacing:.04em}
+    footer{padding:34px 0 50px;color:#8f826f;text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-top:1px solid rgba(240,196,106,.1)}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s ease}.reveal.show{opacity:1;transform:none}
+    @media (max-width:980px){.nav-links{display:none}.hero-grid,.section-head,.opportunity-layout,.cta{grid-template-columns:1fr}.about-grid,.journey,.when-grid{grid-template-columns:1fr}.depts,.offers{grid-template-columns:repeat(2,1fr)}.image-strip{grid-template-columns:1fr}.opportunity-photo{min-height:420px}.portfolio{grid-template-columns:1fr 1fr}.shot,.shot:nth-child(n){grid-column:span 1;min-height:230px}.title{font-size:clamp(58px,16vw,110px)}}
+    @media (max-width:620px){.nav-inner{height:68px}.brand img{height:44px}.hero{padding-top:105px}.depts,.offers,.portfolio{grid-template-columns:1fr}.mini-list{grid-template-columns:1fr}.cta{padding:34px 22px;border-radius:28px}.about-card,.dept,.month,.offer,.when{padding:22px}.hero-card{padding:22px}.nav .btn{display:none}.image-tile{min-height:240px}.shot:nth-child(n){min-height:260px}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top"><img src="assets/f3-logo-white.png" alt="Flicker Frame Films logo"><div>F3 Media House<span>Creative Internship Space</span></div></a>
+      <div class="nav-links"><a href="#about">About</a><a href="#departments">Opportunities</a><a href="#journey">Program</a><a href="#portfolio">Showcase</a></div>
+      <a class="btn" href="#apply">Apply Now</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">F3 Media Academy</div>
+          <h1 class="title">Join The <span class="gold">Crew</span></h1>
+          <p class="hero-copy">A premium creative internship space for beginners, freshers and upcoming talents who want to learn, create, perform, shoot, edit, write and build a real career inside the media production industry.</p>
+          <div class="hero-actions"><a href="#departments" class="btn">Explore Opportunities</a><a href="#apply" class="btn">Start Your Journey</a></div>
+        </div>
+        <aside class="hero-card reveal">
+          <h3>3 Month Creative Internship</h3>
+          <p>This is designed for people who need their first serious platform — real studio exposure, guided practice, creative discipline, portfolio building and future job opportunities.</p>
+          <div class="mini-list"><span class="pill">Certificate</span><span class="pill">Portfolio</span><span class="pill">Mentorship</span><span class="pill">Job Pathway</span></div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">About us</div><h2>Where beginners become creators.</h2></div>
+          <p class="lead">F3 Media Academy is a creator-focused internship environment inside F3 Media House. It is built for people who have passion but need direction, practice, opportunity, feedback and a professional space to grow. Our focus is not only teaching — our focus is making creators ready for real work.</p>
+        </div>
+        <div class="panel about-grid reveal">
+          <article class="about-card"><div class="num">01 / Learn</div><h3>Creative foundation</h3><p>Understand the basics of media production, communication, studio discipline, workflow, planning, visual thinking and client-oriented execution.</p></article>
+          <article class="about-card"><div class="num">02 / Create</div><h3>Real practice</h3><p>Work around shoots, editing, content production, portfolio sessions, podcast spaces, model projects, social campaigns and behind-the-scenes activities.</p></article>
+          <article class="about-card"><div class="num">03 / Grow</div><h3>Career pathway</h3><p>Build your portfolio, receive an internship certificate, earn project opportunities and get considered for suitable roles based on performance.</p></article>
+        </div>
+        <div class="image-strip reveal">
+          <div class="image-tile"><img src="assets/camera-production.jpg" alt="Cinema camera production setup"><span>Production Floor</span></div>
+          <div class="image-tile"><img src="assets/studio-grid.jpg" alt="Studio and podcast creative spaces"><span>Creative Space</span></div>
+          <div class="image-tile"><img src="assets/editing-suite.jpg" alt="Editing and color grading suite"><span>Post Production</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">Opportunities</div><h2>Choose your creative path.</h2></div>
+          <p class="lead">The program is open for models, photographers, videographers, editors, actors, content creators, content writers and assistants. Each role has a different learning path, but the purpose is the same: exposure, confidence, discipline and professional growth.</p>
+        </div>
+        <div class="depts reveal">
+          <article class="dept"><div><div class="icon">✦</div><h3>Models</h3><p>Portfolio building, posing confidence, camera presence, styling awareness, expression training and creative shoot exposure.</p></div><span class="tag">Express • Perform • Build</span></article>
+          <article class="dept"><div><div class="icon">◉</div><h3>Photographers</h3><p>Lighting basics, composition, studio workflow, product shots, model shoots, event frames and professional visual storytelling.</p></div><span class="tag">Capture • Frame • Grow</span></article>
+          <article class="dept"><div><div class="icon">▣</div><h3>Videographers</h3><p>Camera handling, movement, framing, production discipline, BTS coverage, reels, interviews, event videos and cinematic thinking.</p></div><span class="tag">Film • Move • Tell</span></article>
+          <article class="dept"><div><div class="icon">▤</div><h3>Editors</h3><p>Editing workflow, file management, reels, short videos, storytelling cuts, color basics, sound sync and final export discipline.</p></div><span class="tag">Cut • Polish • Deliver</span></article>
+          <article class="dept"><div><div class="icon">★</div><h3>Actors</h3><p>Screen presence, expression, audition confidence, short-form performance, dialogue discipline and practical camera experience.</p></div><span class="tag">Act • Feel • Perform</span></article>
+          <article class="dept"><div><div class="icon">⌁</div><h3>Content Creators</h3><p>Idea planning, camera confidence, reel concepts, audience hooks, production support, brand content and platform-ready outputs.</p></div><span class="tag">Imagine • Create • Impact</span></article>
+          <article class="dept"><div><div class="icon">✎</div><h3>Content Writers</h3><p>Script ideas, captions, concept notes, campaign writing, video hooks, brand language and storytelling for social media.</p></div><span class="tag">Write • Shape • Speak</span></article>
+          <article class="dept"><div><div class="icon">◇</div><h3>Assistants</h3><p>Production support, studio setup, coordination, props, equipment care, shoot preparation, documentation and workflow discipline.</p></div><span class="tag">Support • Learn • Lead</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">Program structure</div><h2>The 3 month journey.</h2></div>
+          <p class="lead">The internship is simple, practical and serious. First we build discipline and foundation. Then we move into guided creation. Finally, we prepare your portfolio and evaluate your future opportunity with the team.</p>
+        </div>
+        <div class="journey reveal">
+          <article class="month"><strong>Month 01</strong><h3>Observe & Learn</h3><p>Understand the studio, departments, rules, team culture and creative workflow.</p><ul><li>Orientation and role mapping</li><li>Basic training sessions</li><li>Studio discipline and reporting</li><li>Production observation</li></ul></article>
+          <article class="month"><strong>Month 02</strong><h3>Practice & Create</h3><p>Start contributing to tasks with guidance and build confidence through real practice.</p><ul><li>Creative assignments</li><li>Shoot support and production exposure</li><li>Editing/content practice</li><li>Feedback and corrections</li></ul></article>
+          <article class="month"><strong>Month 03</strong><h3>Build & Present</h3><p>Prepare a stronger portfolio, complete evaluations and explore next opportunities.</p><ul><li>Portfolio development</li><li>Final project or showcase</li><li>Internship certificate</li><li>Job/project consideration</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container opportunity-layout">
+        <div class="opportunity-photo reveal"><img src="assets/design-dept.jpg" alt="Creative design department"><div class="caption"><div class="kicker">Creative Internship Space</div><h3>Work where ideas become output.</h3><p class="lead">Design, production, photography, editing, podcast, model portfolios and content creation come together as one creative training experience.</p></div></div>
+        <div class="offers reveal">
+          <article class="offer"><b>What we offer</b><h3>Professional exposure</h3><p>Experience how a working media house plans, shoots, edits, communicates and delivers creative work.</p></article>
+          <article class="offer"><b>What we offer</b><h3>Mentorship</h3><p>Get guidance, corrections and direction from the team so your learning becomes practical and useful.</p></article>
+          <article class="offer"><b>What we offer</b><h3>Certificate</h3><p>Complete the 3-month program and receive an internship certificate based on attendance, discipline and performance.</p></article>
+          <article class="offer"><b>What we offer</b><h3>Portfolio building</h3><p>Create work you can show: photos, reels, edits, scripts, BTS, model shots, campaigns and production support credits.</p></article>
+          <article class="offer"><b>What we offer</b><h3>Real projects</h3><p>Selected interns may support live shoots, campaigns, studio work and content productions based on ability.</p></article>
+          <article class="offer"><b>What we offer</b><h3>Job opportunities</h3><p>Outstanding interns may be considered for future roles, paid projects or long-term collaboration.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">Visual world</div><h2>A showcase that feels alive.</h2></div>
+          <p class="lead">The internship should feel like entering a serious creative space. The visuals below represent the atmosphere: cameras, lighting, studio floors, product work, luxury stills, editing suites, podcast rooms and production teams.</p>
+        </div>
+        <div class="portfolio reveal">
+          <div class="shot"><img src="assets/showcase-01.png" alt="Showcase visual"><label>Studio World</label></div>
+          <div class="shot"><img src="assets/photography-dept.jpg" alt="Photography department"><label>Photography</label></div>
+          <div class="shot"><img src="assets/showcase-02.png" alt="Showcase visual"><label>Production</label></div>
+          <div class="shot"><img src="assets/showcase-03.png" alt="Showcase visual"><label>Creative Output</label></div>
+          <div class="shot"><img src="assets/showcase-04.png" alt="Showcase visual"><label>Design</label></div>
+          <div class="shot"><img src="assets/showcase-05.png" alt="Showcase visual"><label>Studio</label></div>
+          <div class="shot"><img src="assets/showcase-06.png" alt="Showcase visual"><label>Podcast</label></div>
+          <div class="shot"><img src="assets/showcase-07.png" alt="Showcase visual"><label>Model Shoots</label></div>
+          <div class="shot"><img src="assets/showcase-08.png" alt="Showcase visual"><label>Products</label></div>
+          <div class="shot"><img src="assets/showcase-09.png" alt="Showcase visual"><label>Editing</label></div>
+          <div class="shot"><img src="assets/showcase-10.png" alt="Showcase visual"><label>Team</label></div>
+          <div class="shot"><img src="assets/showcase-11.png" alt="Showcase visual"><label>Output</label></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker">When you need this</div><h2>This space is for you if...</h2></div>
+          <p class="lead">This is for beginners who are serious about growth. You do not need to be perfect. You need discipline, interest, basic commitment and willingness to learn.</p>
+        </div>
+        <div class="when-grid reveal">
+          <article class="when"><h3>You need your first platform</h3><p>You have talent, but you do not know where to begin or how to enter the media production field professionally.</p></article>
+          <article class="when"><h3>You need portfolio support</h3><p>You want photos, videos, edits, scripts, reels, acting samples or creative works that can help you approach future opportunities.</p></article>
+          <article class="when"><h3>You need practical exposure</h3><p>You are tired of only watching tutorials and want real studio experience, project discipline and team collaboration.</p></article>
+          <article class="when"><h3>You need confidence</h3><p>You are a model, actor, creator or beginner who needs camera confidence and a safe creative space to improve.</p></article>
+          <article class="when"><h3>You need career direction</h3><p>You are confused about your creative path and need guidance to understand which department suits your strength.</p></article>
+          <article class="when"><h3>You need a serious team</h3><p>You want to be surrounded by people who create, collaborate, correct, support and push you to become better.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply">
+      <div class="container">
+        <div class="cta reveal">
+          <div>
+            <div class="kicker">Apply now</div>
+            <h2>Your first frame starts here.</h2>
+            <p>Join F3 Media Academy and enter a creative internship space built for freshers, beginners and upcoming creators. Bring your interest, your discipline and your willingness to grow. We will help you turn that into direction, practice and opportunity.</p>
+            <a class="btn" href="https://wa.me/917994401087">Message on WhatsApp</a>
+          </div>
+          <div class="contact-box">
+            <div class="contact-item"><small>WhatsApp</small><strong>7994401087</strong></div>
+            <div class="contact-item"><small>Email</small><strong>flickerframefilms4@gmail.com</strong></div>
+            <div class="contact-item"><small>Instagram</small><strong>@flickerframefilms</strong></div>
+            <div class="contact-item"><small>Program</small><strong>3 Month Internship + Certificate</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>F3 Media House · Flicker Frame Films · Creative Internship Space</footer>
+  <script>
+    const items = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');io.unobserve(entry.target)}})},{threshold:.12});
+    items.forEach(el=>io.observe(el));
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - .5) * 10;
+      const y = (e.clientY / window.innerHeight - .5) * 10;
+      document.documentElement.style.setProperty('--mx', x+'px');
+      document.documentElement.style.setProperty('--my', y+'px');
+    });
+  </script>
+</body>
+</html>
